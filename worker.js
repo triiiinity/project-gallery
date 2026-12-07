@@ -38,7 +38,8 @@ async function hash(s) {
   return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join("");
 }
 
-const isAdmin = (req, env) => env.ADMIN_KEY && req.headers.get("x-admin-key") === env.ADMIN_KEY;
+// spaces before or after the password (easy to paste in by accident, in Cloudflare or on the page) don't count
+const isAdmin = (req, env) => !!env.ADMIN_KEY && String(env.ADMIN_KEY).trim() !== "" && (req.headers.get("x-admin-key") || "").trim() === String(env.ADMIN_KEY).trim();
 
 const clean = (s, max) => String(s || "").replace(/\s+/g, " ").trim().slice(0, max);
 
