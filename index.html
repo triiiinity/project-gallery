@@ -788,7 +788,7 @@ footer a:hover { color: var(--accent); }
   <!-- GUEST BOOK REVIEW (private: project-gallery.com/guestbook-review) -->
   <section class="view" id="view-guestbook-review">
     <h1 class="page-title">guest book: waiting notes</h1>
-    <form class="gr-form" id="gr-form"><label for="gr-key">password<input id="gr-key" type="password" autocomplete="current-password"></label><button class="enter" type="submit">open</button></form>
+    <form class="gr-form" id="gr-form"><label for="gr-key">password<input id="gr-key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><button class="gb-clear" type="button" id="gr-see" aria-controls="gr-key">show</button><button class="enter" type="submit">open</button></form>
     <p class="construction" id="gr-msg" role="status"></p>
     <div class="gr-list" id="gr-list"></div>
     <p class="gr-dl"><button type="button" class="enter" id="gr-subs">download the email list</button> <span class="construction" id="gr-subs-msg">sign-ups made through the site's own box (when Kit's box can't load). import the file into Kit.</span></p>
@@ -2133,6 +2133,10 @@ document.getElementById("gr-subs").addEventListener("click", async () => {
   if (!r || !r.ok) { m.textContent = r && r.status === 401 ? "that password didn't work" : r && r.status === 503 ? (await r.json().catch(() => ({}))).error || "couldn't reach the list" : "couldn't reach the list"; return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(await r.blob()); a.download = "project-gallery-email-list.csv"; a.click();
   m.textContent = "downloaded";
+});
+document.getElementById("gr-see").addEventListener("click", e => {   // show or hide what's typed, to catch typos and autofill
+  const k = document.getElementById("gr-key"), hidden = k.type === "password";
+  k.type = hidden ? "text" : "password"; e.target.textContent = hidden ? "hide" : "show"; k.focus();
 });
 document.getElementById("gr-form").addEventListener("submit", e => {
   e.preventDefault();
