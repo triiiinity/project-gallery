@@ -2984,7 +2984,7 @@ const LEADERSHIP = [
   },
   {
     name: "Cary Hulbert",
-    bio: "was a co-founder of project gallery who left in 2023. she is an artist in new york city.",
+    bio: "was a co-founder of project gallery who worked with us until 2023. she is an artist in new york city.",
     image: "images/about/cary-hulbert.jpg",
     links: [
       { text: "instagram", url: "https://www.instagram.com/cary_hulbert/" },
