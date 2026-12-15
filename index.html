@@ -919,7 +919,7 @@ footer a:hover { color: var(--accent); }
 <div class="nav-preview" id="nav-preview" aria-hidden="true"><img alt=""></div>
 
 <footer>
-  <a href="mailto:trinity@project-gallery.com" id="footer-email"></a>
+  <a href="https://trinitylester.com" target="_blank" rel="noopener">website made by trinity</a>
   <span>© project gallery</span>
 </footer>
 
@@ -945,8 +945,6 @@ function renderCurrent() {
 }
 
 function renderSite() {
-  const fe = document.getElementById("footer-email");
-  fe.textContent = SITE.email; fe.href = "mailto:" + SITE.email;
   ["ig", "ig-m"].forEach(id => {
     const ig = document.getElementById(id);
     const img = new Image();
