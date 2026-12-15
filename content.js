@@ -3006,6 +3006,6 @@ const GRANT = {
     until: "2026-12-15",
     line: "a $500 micro-grant for an emerging artist with a specific project in mind.",
     details: ["18 or older, applying with your own work", "up to 3 artworks, a short statement, and your project idea", "juried by Trinity Lester, announced early 2027"],
-    due: "open until december 15"
+    due: "today is the last day to apply"
   }
 };
