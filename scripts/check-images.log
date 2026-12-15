@@ -1,4 +1,1 @@
-/api/guestbook/pending (wrong password): 401 {"error":"wrong password"}
-/api/guestbook/pending : 401 {"error":"wrong password"}
-/api/guestbook : 200 [{"id":4,"name":"kyle","place":"nyc","note":"excited about project gallery","mark":"°˖✧","strokes":[[[102,76],[109,77],[126,77],[132,76],[148,71],[172,60],[194,
-/api/subscribers (wrong password): 401 {"error":"wrong password"}
+21:10:25 new footer: true, old footer: false
