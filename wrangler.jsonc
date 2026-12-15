@@ -4,6 +4,8 @@
 {
   "name": "project-gallery",
   "main": "worker.js",
+  // keep settings typed into the Cloudflare dashboard (like ADMIN_KEY) when the site updates
+  "keep_vars": true,
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": ".",

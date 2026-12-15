@@ -2115,7 +2115,7 @@ async function renderReview() {
   if (!key) { box.innerHTML = ""; msg.textContent = "enter your password to see waiting notes"; return; }
   msg.textContent = "loading…";
   const r = await fetch("/api/guestbook/pending", { headers: { "x-admin-key": key }, cache: "no-store" }).catch(() => null);
-  if (!r || !r.ok) { msg.textContent = r && r.status === 401 ? "that password didn't work" : "couldn't reach the guest book"; box.innerHTML = ""; return; }
+  if (!r || !r.ok) { msg.textContent = r && r.status === 401 ? "that password didn't work" : r && r.status === 503 ? (await r.json().catch(() => ({}))).error || "couldn't reach the guest book" : "couldn't reach the guest book"; box.innerHTML = ""; return; }
   const notes = await r.json();
   msg.textContent = notes.length ? `${notes.length} waiting` : "nothing waiting. all caught up.";
   box.innerHTML = notes.map(n => `<div class="gr-item">${noteCard(n)}<div class="gr-actions"><button class="enter" data-id="${n.id}" data-a="approve">approve</button><button class="gb-clear" data-id="${n.id}" data-a="delete">delete</button></div></div>`).join("");
@@ -2130,7 +2130,7 @@ document.getElementById("gr-subs").addEventListener("click", async () => {
   const m = document.getElementById("gr-subs-msg");
   if (!key) { m.textContent = "enter your password above first"; return; }
   const r = await fetch("/api/subscribers", { headers: { "x-admin-key": key }, cache: "no-store" }).catch(() => null);
-  if (!r || !r.ok) { m.textContent = r && r.status === 401 ? "that password didn't work" : "couldn't reach the list"; return; }
+  if (!r || !r.ok) { m.textContent = r && r.status === 401 ? "that password didn't work" : r && r.status === 503 ? (await r.json().catch(() => ({}))).error || "couldn't reach the list" : "couldn't reach the list"; return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(await r.blob()); a.download = "project-gallery-email-list.csv"; a.click();
   m.textContent = "downloaded";
 });

@@ -41,6 +41,10 @@ async function hash(s) {
 // spaces before or after the password (easy to paste in by accident, in Cloudflare or on the page) don't count
 const isAdmin = (req, env) => !!env.ADMIN_KEY && String(env.ADMIN_KEY).trim() !== "" && (req.headers.get("x-admin-key") || "").trim() === String(env.ADMIN_KEY).trim();
 
+// what to answer when the password check fails: no password saved in Cloudflare, or a wrong one
+const refuse = env => String(env.ADMIN_KEY || "").trim() === ""
+  ? json({ error: "no password is set in Cloudflare (ADMIN_KEY)" }, 503) : json({ error: "wrong password" }, 401);
+
 const clean = (s, max) => String(s || "").replace(/\s+/g, " ").trim().slice(0, max);
 
 export default {
@@ -75,14 +79,14 @@ export default {
     }
 
     if (url.pathname === "/api/guestbook/pending" && req.method === "GET") {
-      if (!isAdmin(req, env)) return json({ error: "wrong password" }, 401);
+      if (!isAdmin(req, env)) return refuse(env);
       const { results } = await env.DB.prepare(
         "SELECT id, name, place, note, mark, strokes, created FROM notes WHERE approved = 0 ORDER BY created ASC LIMIT 200").all();
       return json(results.map(r => ({ ...r, strokes: r.strokes ? JSON.parse(r.strokes) : [] })));
     }
 
     if (url.pathname === "/api/guestbook/review" && req.method === "POST") {
-      if (!isAdmin(req, env)) return json({ error: "wrong password" }, 401);
+      if (!isAdmin(req, env)) return refuse(env);
       const b = await req.json().catch(() => ({}));
       const id = Number(b.id);
       if (!id) return json({ error: "which note?" }, 400);
@@ -113,7 +117,7 @@ export default {
     }
 
     if (url.pathname === "/api/subscribers" && req.method === "GET") {
-      if (!isAdmin(req, env)) return json({ error: "wrong password" }, 401);
+      if (!isAdmin(req, env)) return refuse(env);
       const { results } = await env.DB.prepare("SELECT email, source, created, kit FROM subscribers ORDER BY created ASC").all();
       const csv = "email,signed up from,date,sent to kit\n" + results.map(r =>
         [r.email, r.source || "", new Date(r.created).toISOString().slice(0, 10), r.kit || ""].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
