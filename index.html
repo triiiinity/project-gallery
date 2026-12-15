@@ -321,6 +321,15 @@ body.arriving #view-show { animation: arrive 1.4s cubic-bezier(.16, .8, .3, 1) b
 .gb-entry .gb-by { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; font-size: 11px; color: var(--muted); }
 .gb-mark { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--ink); white-space: pre; }
 .gb-entry.empty { border-style: dashed; color: #b5b5b5; justify-content: center; align-items: center; }
+/* phones: guest book notes two across, smaller signatures */
+@media (max-width: 720px) {
+  .gb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gb-grid .gb-entry { padding: 12px 12px 10px; min-height: 130px; gap: 8px; font-size: 11px; min-width: 0; }
+  .gb-grid .gb-sig { height: 48px; } .gb-grid .gb-sig svg * { stroke-width: 1.4px; }
+  .gb-grid .gb-entry p { line-height: 1.45; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+  .gb-grid .gb-by { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 10px; }
+  .gb-grid .gb-mark { max-width: 100%; overflow: hidden; font-size: 10px; }
+}
 
 /* exhibitions page */
 .ex-feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: end; margin-top: 48px; }
